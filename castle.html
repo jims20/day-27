@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basketball Love Game 💜</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #2a0066, #000);
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    canvas {
+      background: linear-gradient(to bottom, #3a0ca3, #7209b7);
+      display: block;
+      margin: 0 auto;
+      border: 4px solid #fff;
+      box-shadow: 0 0 30px #c77dff;
+    }
+
+    h1 {
+      margin-top: 10px;
+      font-size: 1.5em;
+      text-shadow: 0 0 15px #d6a3ff;
+    }
+
+    #score {
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+
+    #photos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 15px;
+      gap: 10px;
+    }
+
+    .photo {
+      width: 100px;
+      height: 100px;
+      border-radius: 10px;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 1s ease;
+      box-shadow: 0 0 10px #fff;
+      border: 2px solid #fff;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #message {
+      display: none;
+      font-size: 1.3em;
+      margin-top: 20px;
+      text-shadow: 0 0 20px #d6a3ff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Basketball Love Game 💜</h1>
+  <div id="score">Score: 0 / 10</div>
+  <canvas id="gameCanvas" width="400" height="600"></canvas>
+  <div id="photos"></div>
+  <div id="message">💜 Congratulations My Love! You unlocked all our memories 💜</div>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let balls = [];
+    let hoop = { x: 150, y: 80, width: 100, height: 10 };
+    let score = 0;
+    const totalPhotos = 10;
+
+    const photosContainer = document.getElementById("photos");
+    const message = document.getElementById("message");
+    const scoreDisplay = document.getElementById("score");
+
+    // preload 10 copies of Photo 1.jpg for testing
+    for (let i = 1; i <= totalPhotos; i++) {
+      const div = document.createElement("div");
+      div.classList.add("photo");
+      div.innerHTML = `<img src="Photo 1.jpg" alt="Memory ${i}">`;
+      photosContainer.appendChild(div);
+    }
+
+    const photos = document.querySelectorAll(".photo");
+
+    function drawHoop() {
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(hoop.x, hoop.y, hoop.width, hoop.height);
+      ctx.beginPath();
+      ctx.arc(hoop.x + hoop.width / 2, hoop.y + 10, 50, 0, Math.PI, true);
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+    }
+
+    function drawBalls() {
+      balls.forEach((ball, i) => {
+        ball.y -= ball.speed;
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, 10, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffcc00";
+        ctx.fill();
+
+        // check if scored
+        if (
+          ball.y <= hoop.y + 10 &&
+          ball.x > hoop.x &&
+          ball.x < hoop.x + hoop.width
+        ) {
+          balls.splice(i, 1);
+          score++;
+          scoreDisplay.textContent = `Score: ${score} / ${totalPhotos}`;
+          if (photos[score - 1]) photos[score - 1].style.opacity = "1";
+
+          if (score >= totalPhotos) {
+            message.style.display = "block";
+          }
+        }
+
+        // remove if out of bounds
+        if (ball.y < 0) balls.splice(i, 1);
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawHoop();
+      drawBalls();
+      requestAnimationFrame(draw);
+    }
+
+    // shoot ball on click or tap
+    canvas.addEventListener("click", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      balls.push({ x, y: canvas.height - 30, speed: 7 });
+    });
+
+    // mobile touch
+    canvas.addEventListener("touchstart", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = e.touches[0].clientX - rect.left;
+      balls.push({ x, y: canvas.height - 30, speed: 7 });
+    });
+
+    draw();
+  </script>
+</body>
+</html>
