@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Memories 💜</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #3a0ca3, #7209b7, #b5179e);
+      background-size: 400% 400%;
+      animation: bgFlow 10s ease infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: #f3e5f5;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes bgFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      text-shadow: 0 0 15px #d6a3ff;
+      animation: glow 2s infinite alternate;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    @keyframes glow {
+      0% { text-shadow: 0 0 10px #b5179e; }
+      50% { text-shadow: 0 0 20px #e0b3ff; }
+      100% { text-shadow: 0 0 10px #b5179e; }
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1000px;
+      opacity: 0;
+      transform: translateY(50px);
+      animation: fadeIn 1.5s ease-out forwards;
+      animation-delay: 1s;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .photo-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px #e0b3ff;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .message {
+      margin-top: 40px;
+      font-size: 1.3em;
+      text-align: center;
+      max-width: 700px;
+      line-height: 1.6;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      animation: fadeIn 2s ease-in forwards;
+      opacity: 0;
+      animation-delay: 2s;
+    }
+
+    button {
+      margin-top: 40px;
+      background-color: #a020f0;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 1em;
+      box-shadow: 0 0 15px #d6a3ff;
+      transition: 0.3s;
+      animation: glow 2s infinite alternate;
+    }
+
+    button:hover {
+      background-color: #c77dff;
+      box-shadow: 0 0 25px #ffffff;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Our Memories 💜</h1>
+
+  <div class="gallery">
+         <div class="photo-card"><img src="Photo 1.jpg" alt="Memory 1"></div>
+         <div class="photo-card"><img src="Photo 2.jpg" alt="Memory 2"></div>
+         <div class="photo-card"><img src="Photo 3.jpg" alt="Memory 3"></div>
+         <div class="photo-card"><img src="Photo 4.jpg" alt="Memory 4"></div>
+  </div>
+
+  <div class="message">
+    Every moment with you is my favorite memory, Mylene 💜<br>
+    You make my world brighter just by being in it 💫
+  </div>
+
+  <button onclick="window.location.href='main.html'">Continue to Final Phase</button>
+
+  <canvas id="fireworks"></canvas>
+
+  <script>
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.radius = Math.random() * 2 + 1;
+        this.speed = Math.random() * 5 + 2;
+        this.angle = Math.random() * 2 * Math.PI;
+        this.alpha = 1;
+      }
+
+      update() {
+        this.x += Math.cos(this.angle) * this.speed;
+        this.y += Math.sin(this.angle) * this.speed;
+        this.alpha -= 0.02;
+      }
+
+      draw() {
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+    }
+
+    function createFirework(x, y) {
+      const colors = ["#d6a3ff", "#b5179e", "#c77dff", "#ffb3ff", "#fff"];
+      for (let i = 0; i < 30; i++) {
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        particles.push(new Particle(x, y, color));
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, index) => {
+        p.update();
+        p.draw();
+        if (p.alpha <= 0) particles.splice(index, 1);
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    document.querySelectorAll(".photo-card").forEach(card => {
+      card.addEventListener("click", e => {
+        const rect = card.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        createFirework(x, y);
+      });
+    });
+  </script>
+</body>
+</html>

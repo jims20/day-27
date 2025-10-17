@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome My Love 💜</title>
+  <style>
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #3a0ca3, #7209b7, #b5179e);
+      background-size: 400% 400%;
+      animation: moveBg 10s ease infinite;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #f3e5f5;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+    }
+
+    @keyframes moveBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 3em;
+      text-shadow: 0 0 15px #d6a3ff;
+      animation: glow 2s infinite alternate;
+    }
+
+    p {
+      font-size: 1.2em;
+      margin-top: 10px;
+      color: #e0b3ff;
+    }
+
+    button {
+      margin-top: 30px;
+      background-color: #a020f0;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 1em;
+      box-shadow: 0 0 15px #d6a3ff;
+      transition: 0.3s;
+      animation: glow 2s infinite alternate;
+    }
+
+    button:hover {
+      background-color: #c77dff;
+      box-shadow: 0 0 25px #ffffff;
+    }
+
+    @keyframes glow {
+      0% { text-shadow: 0 0 10px #b5179e; }
+      50% { text-shadow: 0 0 20px #e0b3ff; }
+      100% { text-shadow: 0 0 10px #b5179e; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome, My Love 💜</h1>
+  <p>You made it! I’m so happy you’re here 💕</p>
+  <button onclick="window.location.href='gallery.html'">Click Me 💜</button>
+</body>
+</html>

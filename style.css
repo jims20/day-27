@@ -1,0 +1,95 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Background */
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #3a0ca3, #7209b7, #b5179e);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Animated gradient background */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Login Box */
+.login-container {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  width: 320px;
+  box-shadow: 0 0 25px rgba(186, 104, 200, 0.6);
+  backdrop-filter: blur(10px);
+}
+
+.login-container h1 {
+  color: #f3e5f5;
+  margin-bottom: 20px;
+  text-shadow: 0 0 15px #d6a3ff;
+  letter-spacing: 1px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 1em;
+  text-align: center;
+}
+
+.login-container input::placeholder {
+  color: #e0b3ff;
+}
+
+.login-container input:focus {
+  outline: 2px solid #d6a3ff;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Button */
+.login-container button {
+  background-color: #a020f0;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 1em;
+  margin-top: 10px;
+  box-shadow: 0 0 10px #d6a3ff;
+}
+
+.login-container button:hover {
+  background-color: #c77dff;
+  box-shadow: 0 0 20px #d6a3ff;
+}
+
+/* Glow animation */
+@keyframes glow {
+  0% { box-shadow: 0 0 5px #c77dff; }
+  50% { box-shadow: 0 0 15px #e0b3ff; }
+  100% { box-shadow: 0 0 5px #c77dff; }
+}
+
+.login-container button {
+  animation: glow 2s infinite alternate;
+}
