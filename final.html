@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6</title>
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #3a0ca3, #1a0033);
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1 {
+      margin: 10px;
+      text-shadow: 0 0 15px #d6a3ff;
+      font-size: 1.4em;
+    }
+
+    /* Final Lock Stage */
+    #finalStage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #1a0033, #000);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+      z-index: 10;
+      transition: background 1s ease; /* Smooth transition for background change */
+    }
+
+    #lockElements {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #finalStage img {
+      width: 100px;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 0 20px #c77dff);
+    }
+
+    #finalStage input {
+      padding: 10px;
+      font-size: 1.2em;
+      border-radius: 10px;
+      border: none;
+      text-align: center;
+      outline: none;
+      width: 150px;
+      margin-bottom: 10px;
+    }
+
+    #finalStage button {
+      background: linear-gradient(135deg, #7209b7, #b5179e);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 1em;
+      cursor: pointer;
+      box-shadow: 0 0 10px #c77dff;
+    }
+
+    #finalStage button:hover {
+      box-shadow: 0 0 20px #fff;
+    }
+
+    #finalMessage {
+      margin-top: 15px;
+      color: #ffcc00;
+      text-shadow: 0 0 10px #fff;
+      font-size: 1em;
+    }
+
+    #videoFeed {
+      display: none;
+      width: 100%;
+      height: 100vh;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      background: radial-gradient(circle at center, #7209b7, #3a0ca3);
+      -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    }
+
+    .videoItem {
+      width: 100%;
+      min-height: 100vh; /* Ensures full height even on orientation change */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      scroll-snap-align: start;
+      background: radial-gradient(circle at center, #7209b7, #3a0ca3);
+    }
+
+    .videoItem video {
+      max-width: 90vw;
+      max-height: 90vh;
+      border: 10px solid #fff;
+      border-radius: 15px;
+      box-shadow: 0 0 30px #c77dff;
+      object-fit: contain; /* Prevents distortion on different aspect ratios */
+    }
+  </style>
+</head>
+<body>
+  <h1>Mini Golf of Love 💜</h1>
+
+  <!-- Final Stage Lock Screen -->
+  <div id="finalStage">
+    <div id="lockElements">
+      <img src="https://cdn-icons-png.flaticon.com/512/565/565655.png" alt="Lock">
+      <h2>🔒 The Door is Locked</h2>
+      <p>Enter the secret passcode to open the final door</p>
+      <input type="number" id="passcodeInput" placeholder="Enter code">
+      <button id="unlockBtn">Unlock</button>
+      <div id="finalMessage"></div>
+    </div>
+    <div id="videoFeed"></div>
+  </div>
+
+  <script>
+    // Final Lock Stage
+    const finalStage = document.getElementById("finalStage");
+    const lockElements = document.getElementById("lockElements");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const passInput = document.getElementById("passcodeInput");
+    const finalMessage = document.getElementById("finalMessage");
+    const videoFeed = document.getElementById("videoFeed");
+
+    // Array of video sources (update these to match your actual video filenames)
+    const videoSources = [
+      "finalvideo.mp4","vid2.mp4","vid3.mp4","vid4.mp4","vid5.mp4","vid6.mp4","vid7.mp4","vid8.mp4","vid9.mp4",
+    ];
+
+    unlockBtn.onclick = () => {
+      const code = passInput.value.trim();
+      if (code === "92724") {
+        finalMessage.textContent = "✅ Door unlocked! Scroll to watch the videos.";
+        finalMessage.style.color = "#00ff99";
+        // Hide lock elements
+        lockElements.style.display = "none";
+        // Change background to purple
+        finalStage.style.background = "radial-gradient(circle at center, #7209b7, #3a0ca3)";
+        // Create and show video feed
+        createVideoFeed();
+        videoFeed.style.display = "block";
+      } else {
+        finalMessage.textContent = "❌ Wrong code! Try again.";
+        finalMessage.style.color = "#ff5555";
+      }
+    };
+
+    function createVideoFeed() {
+      videoSources.forEach((src, index) => {
+        const videoItem = document.createElement("div");
+        videoItem.classList.add("videoItem");
+
+        const video = document.createElement("video");
+        video.src = src;
+        video.controls = true;
+        video.muted = true; // Muted for autoplay
+        video.preload = "metadata";
+        video.playsInline = true; // Better mobile support for inline playback
+
+        // Optional: Autoplay when in view (TikTok-like)
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              video.play().catch(() => {
+                // Fallback: If autoplay fails, show a play button or message
+                console.log("Autoplay blocked; user must tap to play.");
+              });
+            } else {
+              video.pause();
+            }
+          });
+        }, { threshold: 0.5 });
+        observer.observe(videoItem);
+
+        videoItem.appendChild(video);
+        videoFeed.appendChild(videoItem);
+      });
+    }
+  </script>
+</body>
+</html>
